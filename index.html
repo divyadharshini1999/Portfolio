@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>E. Divya Dharshini | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========== RESET ========== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f9ff;
+    color:#222;
+}
+
+/* ========== NAVBAR ========== */
+nav{
+    position:sticky;
+    top:0;
+    background:linear-gradient(90deg,#0a3d62,#1e90ff);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:22px;
+    font-weight:600;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+}
+
+.nav-links li{
+    margin-left:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ffdd59;
+}
+
+.menu-btn{
+    display:none;
+    font-size:28px;
+    color:white;
+    cursor:pointer;
+}
+
+/* ========== HERO ========== */
+.hero{
+    min-height:100vh;
+    background:linear-gradient(135deg,#1e90ff,#0a3d62);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 10%;
+}
+
+.hero-content{
+    animation:fadeDown 1.5s;
+}
+
+.hero h1{
+    font-size:52px;
+    margin-bottom:15px;
+}
+
+.hero h3{
+    font-weight:400;
+    margin-bottom:25px;
+}
+
+.hero button{
+    padding:14px 30px;
+    background:#ffdd59;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    background:white;
+    transform:scale(1.05);
+}
+
+/* ========== SECTIONS ========== */
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:34px;
+    color:#0a3d62;
+}
+
+.section-title span{
+    color:#1e90ff;
+}
+
+/* ========== ABOUT ========== */
+.about{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    line-height:1.8;
+}
+
+/* ========== GRID ========== */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+/* ========== CARD ========== */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+}
+
+/* ========== SKILLS ========== */
+.skill{
+    text-align:center;
+    font-weight:600;
+    color:#0a3d62;
+    font-size:18px;
+}
+
+/* ========== PROJECTS ========== */
+.project h4{
+    margin-bottom:10px;
+    color:#1e90ff;
+}
+
+/* ========== CONTACT ========== */
+.contact{
+    text-align:center;
+}
+
+.contact a{
+    display:block;
+    margin:12px 0;
+    text-decoration:none;
+    font-weight:500;
+    color:#0a3d62;
+}
+
+.contact a:hover{
+    color:#1e90ff;
+}
+
+/* ========== FOOTER ========== */
+footer{
+    background:#0a3d62;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* ========== ANIMATION ========== */
+.fade-in{
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s;
+}
+
+.fade-in.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+
+    nav{
+        padding:15px 5%;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:65px;
+        left:0;
+        width:100%;
+        background:#0a3d62;
+        flex-direction:column;
+        text-align:center;
+        display:none;
+    }
+
+    .nav-links li{
+        margin:15px 0;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    section{
+        padding:60px 5%;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">Divya</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>E. Divya Dharshini</h1>
+        <h3>M.Tech AI Student | Aspiring Data & AI Professional</h3>
+        <button onclick="scrollToSection('contact')">Contact Me</button>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-title">
+        <h2>About <span>Me</span></h2>
+    </div>
+
+    <div class="about fade-in">
+        <p>
+            I have completed B.Tech and I am currently pursuing M.Tech in Artificial Intelligence.
+            I am passionate about data analysis, AI, and building smart solutions.
+        </p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <div class="section-title">
+        <h2>My <span>Skills</span></h2>
+    </div>
+
+    <div class="grid fade-in">
+        <div class="card skill">Python</div>
+        <div class="card skill">SQL</div>
+        <div class="card skill">Power BI</div>
+        <div class="card skill">Excel</div>
+        <div class="card skill">Looker Studio</div>
+        <div class="card skill">Tableau</div>
+        <div class="card skill">Salesforce</div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="section-title">
+        <h2>My <span>Projects</span></h2>
+    </div>
+
+    <div class="grid fade-in">
+
+        <div class="card project">
+            <h4>AI-Based Student Performance Analysis</h4>
+            <p>Python, ML</p>
+        </div>
+
+        <div class="card project">
+            <h4>Sales Data Dashboard</h4>
+            <p>Power BI, SQL, Excel</p>
+        </div>
+
+        <div class="card project">
+            <h4>Data Visualization</h4>
+            <p>Tableau, Looker Studio</p>
+        </div>
+
+        <div class="card project">
+            <h4>Salesforce Contact Management</h4>
+            <p>Salesforce CRM</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <div class="section-title">
+        <h2>My <span>Education</span></h2>
+    </div>
+
+    <div class="grid fade-in">
+
+        <div class="card">
+            <h4>B.Tech</h4>
+        </div>
+
+        <div class="card">
+            <h4>M.Tech in AI</h4>
+            <p>Pursuing</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="section-title">
+        <h2>Contact <span>Me</span></h2>
+    </div>
+
+    <div class="contact fade-in">
+
+        <a href="mailto:your-email@example.com">📧 your-email@example.com</a>
+
+        <a href="https://linkedin.com/in/yourprofile" target="_blank">🔗 LinkedIn</a>
+
+        <a href="https://github.com/yourusername" target="_blank">💻 GitHub</a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 E. Divya Dharshini | Portfolio
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+/* SCROLL BUTTON */
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+/* SCROLL ANIMATION */
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+},{
+    threshold:0.2
+});
+
+document.querySelectorAll(".fade-in").forEach(el=>{
+    observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
